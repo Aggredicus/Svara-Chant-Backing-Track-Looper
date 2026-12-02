@@ -7,9 +7,9 @@
 ### Getting started
 
 1. Open the live demo on a phone or computer and tap Play to enable browser audio.
-2. Choose a comfortable movable Sa and tempo. Enable the count-in and pitch guide as needed.
+2. Choose a comfortable movable Sa and tempo (40–160 BPM). Use the slider, type a BPM, or tap the footer's Tap button repeatedly to match a rhythm. The Tap follows setting selects quarter-note beats or individual mātrā pulses. Tempo adjusts during playback without restarting a line. Enable the count-in and pitch guide as needed.
 3. Follow the highlighted syllables in Sanskrit or IAST transliteration, with optional svara, Western pitch names and English meaning.
-4. Use line repetition or verse looping to teach phrases; continuous playback advances through all five verses automatically.
+4. Use line repetition to teach phrases. Check Enable looping and choose Whole hymn or Current verse only for continuous replay; uncheck to play through to the end and stop.
 5. Open the sequencer to adjust instrument volumes, mute tracks, and cycle individual pulses through silent, normal and accented strokes. Save or export your own presets.
 
 ### Included
