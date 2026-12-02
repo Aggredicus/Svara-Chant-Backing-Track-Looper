@@ -87,3 +87,17 @@ node scripts/check-chants.cjs
 ```
 
 GitHub Actions runs the **Chant quality** job on pushes and pull requests. Prefer pull requests with passing checks. Repository owners may make this check mandatory in Settings → Rules → Rulesets (or branch protection), requiring pull requests and the Chant quality status check for main. CI alone does not prevent direct pushes or block merging unless a protection rule requires it. Keep the existing main/root Pages deployment unchanged. The automated tests check structure and application logic, not scholarly accuracy or actual audio fidelity; manual source and listening reviews remain essential.
+
+## Audio stability and Ananda listening references
+
+The synthesis engine now uses additional master headroom, gentler dynamics compression, a soft output ceiling, a 128-active-partial limit, explicit end/stop cleanup, smoother noise/drone envelopes, and hidden-tab lyric queue drainage. The quality gate exercises 10,000 simulated audio-clock pulses plus source cleanup; it is not an actual PCM or phone listening test. Extremely dense settings may reach the voice budget and omit new partials instead of growing without bound. The original Śiva chant catalog and its loop patterns are unchanged.
+
+The new **Ceremonial** density option adds bherī and kāhala phrase accents, vīṇā, mṛdaṅga and ghaṇṭā to the Vedic practice grid. It is an original accompaniment, not an Ananda transcription; the unaccompanied Vedic default is retained. Select Ceremonial in the rhythm workshop, and turn the guide off if singing a different melody.
+
+Ananda's own pages identify the recordings used for their Sunday purification ceremony, and publish their liturgical wording. The Gāyatrī includes the vyāhṛtis and Om; the Mahāmṛtyuñjaya page includes Om and Svāhā. These are separate performance references, not changes to the embedded Ṛgvedic editions.
+
+- [Gayatri Mantra Arati — Swami Kriyananda](https://www.ananda.org/video/gayatri-mantra-arati/)
+- [Mahamrityunjaya Mantra Arati — Swami Kriyananda](https://www.ananda.org/video/mahamrityunjaya-mantra-arati/)
+- [Ananda Sangha Publications — both recordings and official sample links](https://anandasanghapublications.com/products/gayatri-mantra-mahamrityunjaya)
+
+No external audio is embedded. Access to the linked MP3 samples for acoustic analysis was unavailable during this update; no measured melody, timing or transcription is claimed. A separately labeled Ananda performance edition requires accessible source audio or a score, source-aligned timing and pitch, manual listening review, and confirmation of rights before publishing. See Compose Chant.
