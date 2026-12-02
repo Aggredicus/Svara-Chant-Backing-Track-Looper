@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "shiva": {
+      "status": "legacy-unreviewed",
+      "fingerprint": "4ffbf905",
+      "mode": "classical",
+      "edition": "Five-verse Śiva Mānasa Pūjā practice edition",
+      "pitchProvenance": "editorial-melody",
+      "limitations": "Existing edition grandfathered for structural regression only. No new source or acoustic audit was performed in establishing this baseline. Any content change requires the full Compose Chant evidence review."
+    },
+    "gayatri": {
+      "status": "legacy-unreviewed",
+      "fingerprint": "90e60663",
+      "mode": "vedic",
+      "edition": "Śākala Ṛgveda 3.62.10 transmitted",
+      "pitchProvenance": "editorial-accent-guide",
+      "limitations": "Existing edition grandfathered for structural regression only. No new source or acoustic audit was performed in establishing this baseline. Any content change requires the full Compose Chant evidence review."
+    },
+    "restored": {
+      "status": "legacy-unreviewed",
+      "fingerprint": "fc13c164",
+      "mode": "vedic",
+      "edition": "Academic 24-syllable reconstruction",
+      "pitchProvenance": "editorial-accent-guide",
+      "limitations": "Existing edition grandfathered for structural regression only. No new source or acoustic audit was performed in establishing this baseline. Any content change requires the full Compose Chant evidence review."
+    },
+    "mahamrityunjaya": {
+      "status": "legacy-unreviewed",
+      "fingerprint": "fe4d25de",
+      "mode": "vedic",
+      "edition": "Śākala Ṛgveda 7.59.12 transmitted",
+      "pitchProvenance": "editorial-accent-guide",
+      "limitations": "Existing edition grandfathered for structural regression only. No new source or acoustic audit was performed in establishing this baseline. Any content change requires the full Compose Chant evidence review."
+    }
+  }
+}
