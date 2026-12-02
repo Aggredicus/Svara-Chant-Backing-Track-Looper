@@ -117,7 +117,7 @@ const runtime = [
 "for(let v=0;v<V.length;v++){",
 "let pp=pulses(v);ok(pp.length===V[v].units,'pulse grid');ok(pp.filter(p=>p.on).length===V[v].lines[0].syllables.length,'syllable onsets');",
 "ok(pp.filter(p=>p.boundary).length===(Array.isArray(V[v].yati)?V[v].yati.length:1),'phrase boundaries');",
-"for(const style of ['original','sparse','full']){let rows=preset(v,style);ok(rows.length===5&&rows.every(r=>r.length===pp.length&&r.every(x=>[0,1,2].includes(x))),'preset grid');if(e.mode==='vedic'&&style==='original')ok(rows.every(r=>r.every(x=>x===0)),'unaccompanied Vedic default');}",
+"for(const style of ['original','sparse','full','ceremonial']){let rows=preset(v,style);ok(rows.length===5&&rows.every(r=>r.length===pp.length&&r.every(x=>[0,1,2].includes(x))),'preset grid');if(e.mode==='vedic'&&style==='original')ok(rows.every(r=>r.every(x=>x===0)),'unaccompanied Vedic default');}",
 "ok(V[v].lines.every(l=>l.syllables.every(s=>Number.isFinite(pitch(s.note))&&!pitchLabel(s).includes('undefined'))),'pitch labels');}",
 "if(e.mode==='vedic')ok(!$('drone').checked&&+$('countin').value===0,'Vedic drone/count-in default');",
 "const total=V.reduce((n,v)=>n+v.units*v.lines.length,0);repeats=V.map(()=>1);$('loopEnabled').checked=false;let p={v:0,l:0,r:0,p:0};for(let i=0;i<total;i++){ok(p!==null,'premature stop');p=nextPosition(p)}ok(p===null,'did not stop');",
@@ -133,4 +133,23 @@ const runtime = [
 assert(new Function('document','window','localStorage','clearInterval','cancelAnimationFrame','E','store',js+'\n'+runtime)(doc,win,ls,()=>{},()=>{},manifest,store),'runtime tests');
 console.log('PASS: '+Object.keys(library).length+' editions; catalog, evidence, negative fixtures, actual player transport, rendering shim and persistence.');
 console.log('LIMIT: these are deterministic structural tests, not proof of Sanskrit scholarship, recorded pitch fidelity, browser audio or a human review.');
+}
+
+if(!process.argv.includes('--fingerprints')){
+ // Synthetic audio graph checks, not a real PCM render. Reuse the production functions.
+ const audioSource=js.split('\n').filter(x=>/^(const MAX_VOICES|function safetyCurve|function disposeVoice|function retireVoice|function admitVoice|function trackVoice|function partial|function burst|function releaseAudio)/.test(x)).join('\n');
+ const audioCheck=[
+ "let voices=new Set(),ctx={currentTime:0,sampleRate:48000,createOscillator:node,createGain:node,createBufferSource:node,createBiquadFilter:node},noise={},session=node();",
+ "function stopDrone(){};",
+ "function node(){const p={value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},cancelScheduledValues(){}};return {frequency:{...p},gain:{...p},Q:{value:0},connect(n){return n},disconnect(){this.disconnected=true},start(){},stop(){this.stopped=true}}}",
+ "const a=(b,m)=>{if(!b)throw Error(m)};",
+ "const curve=safetyCurve();a(curve.every(x=>Number.isFinite(x)&&Math.abs(x)<=.92)&&Math.abs(curve[2048])<1e-6,'output ceiling');",
+ "for(let i=0;i<500;i++)partial(0,440,.1,1,session);a(voices.size===MAX_VOICES,'voice cap');",
+ "const v=[...voices][0];v.source.onended();a(voices.size===MAX_VOICES-1&&v.nodes.every(n=>n.disconnected),'onended cleanup');",
+ "for(let j=0;j<10000;j++){ctx.currentTime+=.2;for(let i=0;i<24;i++)partial(ctx.currentTime,440,.1,.8,session);a(voices.size<=MAX_VOICES,'long-run voice limit');}",
+ "const pending=[...voices];releaseAudio();a(voices.size===0&&session===null&&pending.every(v=>v.source.stopped&&v.nodes.every(n=>n.disconnected)),'stop cleanup');",
+ "return true;"
+ ].join('\n');
+ assert(new Function(audioSource+'\n'+audioCheck)(),'audio lifecycle checks');
+ console.log('PASS: soft ceiling curve, 10,000 simulated pulses, active voice cap, end/stop cleanup; actual device audio still requires listening.');
 }
