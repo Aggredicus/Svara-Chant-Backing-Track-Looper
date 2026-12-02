@@ -73,3 +73,17 @@ Select Mahāmṛtyuñjaya Mantra from the chant menu. The Śākala transmitted t
 - [Rig-Veda metrical comparison](https://meluhha.com/rv/verse.pl?v=7.59.12): compare transmitted and restored readings.
 
 The Vedic recitation references above also apply to this practice edition.
+
+## Contributing new chants: Compose Chant
+
+All chant additions and revisions must follow the [Compose Chant skill](.agents/skills/compose-chant/SKILL.md) and [repository agent instructions](AGENTS.md). The skill is discoverable by Codex and compatible Agent Skills clients, with explicit instructions for other coding agents in AGENTS.md, CLAUDE.md and .github/copilot-instructions.md.
+
+The workflow requires a documented primary text and corroborating sources, independently checked Sanskrit/IAST/translation and metre, honest pitch provenance, a synchronized score, separate preset storage, and regression checks. See the [data and evidence contract](.agents/skills/compose-chant/references/data-contract.md). New or modified editions require an updated [evidence record](quality/chant-evidence.json); the original four editions are grandfathered only for unchanged structural regression, not certified as authentic.
+
+Run the checks with Node.js (no npm installation):
+
+```sh
+node scripts/check-chants.cjs
+```
+
+GitHub Actions runs the **Chant quality** job on pushes and pull requests. Prefer pull requests with passing checks. Repository owners may make this check mandatory in Settings → Rules → Rulesets (or branch protection), requiring pull requests and the Chant quality status check for main. CI alone does not prevent direct pushes or block merging unless a protection rule requires it. Keep the existing main/root Pages deployment unchanged. The automated tests check structure and application logic, not scholarly accuracy or actual audio fidelity; manual source and listening reviews remain essential.
