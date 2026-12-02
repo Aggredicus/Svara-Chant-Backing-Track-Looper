@@ -128,6 +128,11 @@ const runtime = [
 "}",
 "ok(estimateTap([0,500,1000,1500],'beat')===120,'quarter tap');ok(estimateTap([0,250,500,750],'pulse')===120,'matra tap');",
 "ok(Math.abs(retimeBoundary(1.5,1,1.25,.5,.25)-1.375)<1e-8,'phase-preserving tempo adjustment');",
+"ok(Math.abs(retimeBoundary(1.375,1,1.25,.25,.5)-(1.25+(.125/.375)*.5))<1e-8,'repeated tempo adjustment');",
+"const good=JSON.parse(JSON.stringify(snapshot()));ok(validate(good),'export/import round trip');",
+"for(const mutate of [o=>o.version=99,o=>o.chant='invalid',o=>o.tempo=0,o=>o.tempo=72.5,o=>o.master=101,o=>o.tonic=100,o=>o.drone='yes',o=>o.styles=['bogus'],o=>o.countin=999,o=>o.patterns[0][0][0]=3]){const bad=JSON.parse(JSON.stringify(good));mutate(bad);ok(!validate(bad),'invalid preset accepted');}",
+"const copy=JSON.parse(JSON.stringify(good));apply(copy);copy.patterns[0][0][0]=9;ok(patterns[0][0][0]!==9,'preset aliasing');",
+"const safe=$('refs');const n=safe.children.length;safeReference('bad','javascript:alert(1)','bad',safe);safeReference('bad','https://evil.test/\\\\x','bad',safe);ok(safe.children.length===n,'unsafe URL accepted');",
 "return true;"
 ].join('\n');
 assert(new Function('document','window','localStorage','clearInterval','cancelAnimationFrame','E','store',js+'\n'+runtime)(doc,win,ls,()=>{},()=>{},manifest,store),'runtime tests');
@@ -139,7 +144,7 @@ if(!process.argv.includes('--fingerprints')){
  // Synthetic audio graph checks, not a real PCM render. Reuse the production functions.
  const audioSource=js.split('\n').filter(x=>/^(const MAX_VOICES|function safetyCurve|function disposeVoice|function retireVoice|function admitVoice|function trackVoice|function partial|function burst|function releaseAudio)/.test(x)).join('\n');
  const audioCheck=[
- "let voices=new Set(),ctx={currentTime:0,sampleRate:48000,createOscillator:node,createGain:node,createBufferSource:node,createBiquadFilter:node},noise={},session=node();",
+ "let voices=new Set(),fadingDrones=new Set(),ctx={currentTime:0,sampleRate:48000,createOscillator:node,createGain:node,createBufferSource:node,createBiquadFilter:node},noise={},session=node();",
  "function stopDrone(){};",
  "function node(){const p={value:0,setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},cancelScheduledValues(){}};return {frequency:{...p},gain:{...p},Q:{value:0},connect(n){return n},disconnect(){this.disconnected=true},start(){},stop(){this.stopped=true}}}",
  "const a=(b,m)=>{if(!b)throw Error(m)};",
