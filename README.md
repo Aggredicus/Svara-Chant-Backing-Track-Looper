@@ -44,3 +44,19 @@ The traditional five-verse Sanskrit text is presented with IAST and English tran
 See the application's reference section for additional sources. External recordings are not bundled.
 
 ॐ नमः शिवाय
+
+## Chant library — Gāyatrī
+
+Choose a chant from the new dropdown at the top. Each chant/reading has independent saved presets. Śiva Mānasa Pūjā retains its existing arrangement. The Gāyatrī default is the transmitted Śākala Ṛgveda 3.62.10 (7+8+8 syllables, nicṛd-gāyatrī); the alternate 8+8+8 reading with vareṇiyam follows the academic metrical restoration. The 37/38 pulses are an editorial one/two-unit duration model, not a prescribed Vedic tāla. The common liturgical prefix oṃ bhūr bhuvaḥ svaḥ is identified separately, not included in timed playback.
+
+The accented text, U/A/S/P labels (udātta, anudātta, svarita, pracaya), and simplified pitch guide are distinct from a traditional oral rendition. The guide uses adjustable middle register and illustrative ±2 semitone intervals, with a high-to-middle svarita step; exact traditional phonetics, pitch, intervals and timing must be learned from a qualified reciter. Default Original is unaccompanied apart from the synthetic pitch guide; Sparse and Full provide optional modern practice backing. The reconstructed reading's surface accents are extrapolated, not an attested oral version.
+
+### Gāyatrī sources
+
+- [IGNCA Vedic Heritage Portal — Śākala RV 3.62, audiovisual recitation](https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/)
+- [GRETIL — Aufrecht accented Ṛgveda, RV_3,062.10](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_Rgveda-edAufrecht.htm)
+- [Vedshala — accented Devanagari and VS 36.3](https://vedshala.org/gayatri-mantra)
+- [UT Austin — Van Nooten & Holland, metrically restored text, RV 3.062.10a–c](https://lrc.la.utexas.edu/books/rigveda/RV03)
+- [An analysis of Ṛgvedic recitation, Bulletin of SOAS](https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/an-analysis-of-rgvedic-recitation/23EC415E2C7B0DDE0106D57844DE5D6C)
+- [Handbook of Comparative and Historical Indo-European Linguistics — surface accent systems](https://ebrary.net/106996/economics/surface_systems)
+- [UNESCO — Tradition of Vedic chanting](https://ich.unesco.org/en/RL/vedic-chanting-00062)
