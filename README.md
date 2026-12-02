@@ -101,3 +101,7 @@ Ananda's own pages identify the recordings used for their Sunday purification ce
 - [Ananda Sangha Publications — both recordings and official sample links](https://anandasanghapublications.com/products/gayatri-mantra-mahamrityunjaya)
 
 No external audio is embedded. Access to the linked MP3 samples for acoustic analysis was unavailable during this update; no measured melody, timing or transcription is claimed. A separately labeled Ananda performance edition requires accessible source audio or a score, source-aligned timing and pitch, manual listening review, and confirmation of rights before publishing. See Compose Chant.
+
+## Quality and security audit
+
+See the [2026-12-02 audit report](docs/quality-security-audit.md) for source findings, remediations, Chromium offline audio measurements and remaining production acceptance checks. Run `node scripts/check-security.cjs` and `node scripts/check-chants.cjs` before merging. After intentionally editing inline script or catalog content, run `node scripts/check-security.cjs --write` to regenerate the locked SHA-256 policy, then run both checks. All runtime synthesis remains local. No new runtime dependencies were introduced. Hosted CI and device-level acceptance require separate confirmation.
