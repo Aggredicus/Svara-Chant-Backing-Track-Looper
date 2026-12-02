@@ -1,0 +1,1 @@
+For this repository, follow [AGENTS.md](../AGENTS.md). For any chant content or arrangement change, read and use [.agents/skills/compose-chant/SKILL.md](../.agents/skills/compose-chant/SKILL.md) before editing. Run `node scripts/check-chants.cjs`.
