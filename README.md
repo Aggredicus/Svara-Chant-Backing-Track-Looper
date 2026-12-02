@@ -60,3 +60,16 @@ The accented text, U/A/S/P labels (udātta, anudātta, svarita, pracaya), and si
 - [An analysis of Ṛgvedic recitation, Bulletin of SOAS](https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/an-analysis-of-rgvedic-recitation/23EC415E2C7B0DDE0106D57844DE5D6C)
 - [Handbook of Comparative and Historical Indo-European Linguistics — surface accent systems](https://ebrary.net/106996/economics/surface_systems)
 - [UNESCO — Tradition of Vedic chanting](https://ich.unesco.org/en/RL/vedic-chanting-00062)
+
+## Mahāmṛtyuñjaya Mantra — Tryambaka (Ṛgveda 7.59.12)
+
+Select Mahāmṛtyuñjaya Mantra from the chant menu. The Śākala transmitted text is retained, including the Vedic accent signs. The Anuṣṭubh stanza has 32 syllables (7+8+9+8 in the transmitted wording). Van Nooten & Holland restore four eight-syllable pādas through tríyambakaṃ and urvārukám 'va; that reconstruction is documented but is not the app's sung text. The 51-pulse cycle is an editorial laghu/guru practice model, not a traditional fixed tāla or measured recording. Oṃ is a common liturgical prefix outside the verse and is not timed here. Default playback loops the whole stanza with a synthetic accent guide; optional accompaniment uses the existing five-instrument sequencer. The initial independent svarita is treated with the same simplified contour as other svaritas; this is not a lineage-certified realization. Presets are saved independently for each chant.
+
+### References
+
+- [IGNCA Vedic Heritage Portal — Śākala 7.59, verse 12](https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita-2/mandal-07/rigveda-shakala-samhita-mandal-07-sukta-059/): primary text, traditional recitation, seer, deity and metre.
+- [Vedshala — RV 7.59.12](https://vedshala.org/rigveda/7/59/12): accented Saṃhitā and Pada text.
+- [Van Nooten & Holland — metrically restored Ṛgveda, Book 7](https://lrc.la.utexas.edu/books/rigveda/RV07): RV 7.059.12a–d.
+- [Rig-Veda metrical comparison](https://meluhha.com/rv/verse.pl?v=7.59.12): compare transmitted and restored readings.
+
+The Vedic recitation references above also apply to this practice edition.
